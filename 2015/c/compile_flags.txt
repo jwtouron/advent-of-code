@@ -1,0 +1,4 @@
+-std=c18
+-O2
+-Wall
+-Werror
