@@ -29,3 +29,8 @@ template withFileLines*(line: untyped, path: string, body: untyped): untyped =
     var line = ""
     while fs.readLine(line):
       body
+
+proc readInput*[T](path: string, parseLine: proc(line: string): T): seq[T] =
+  result = @[]
+  withFileLines(line, path):
+    result.add(parseLine(line))

@@ -1,4 +1,4 @@
-SRCS=day1.nim day2.nim
+SRCS=day1.nim day2.nim day3.nim
 BINS=$(SRCS:.nim=)
 
 all: $(BINS)
