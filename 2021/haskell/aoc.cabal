@@ -60,3 +60,9 @@ executable day6
     hs-source-dirs:   src/Day6
     main-is:          Main.hs
     build-depends:    split >= 0.2 && < 0.3, vector >= 0.12 && < 0.13
+
+executable day7
+    import:           common
+    hs-source-dirs:   src/Day7
+    main-is:          Main.hs
+    build-depends:    split >= 0.2 && < 0.3, vector >= 0.12 && < 0.13
