@@ -83,3 +83,9 @@ executable day10
     import:           common
     hs-source-dirs:   src/Day10
     main-is:          Main.hs
+
+executable day11
+    import:           common
+    hs-source-dirs:   src/Day11
+    main-is:          Main.hs
+    build-depends:    vector >= 0.12 && < 0.13, mtl >= 2.2 && < 2.3, containers >= 0.6 && < 0.7
