@@ -4,10 +4,10 @@ import System.Environment
 import System.Exit
 import Test.HUnit hiding (path)
 
-defaultMain :: (Show r, Show r)
+defaultMain :: (Show r1, Show r2)
             => (String -> a)
-            -> (a -> r)
-            -> (a -> r)
+            -> (a -> r1)
+            -> (a -> r2)
             -> (a -> Test)
             -> IO ()
 defaultMain readInput solvePart1 solvePart2 tests = do
