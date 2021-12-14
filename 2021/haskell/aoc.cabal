@@ -101,3 +101,9 @@ executable day13
     hs-source-dirs:   src/Day13
     main-is:          Main.hs
     build-depends:    containers >= 0.6 && < 0.7, split >= 0.2 && < 0.3
+
+executable day14
+    import:           common
+    hs-source-dirs:   src/Day14
+    main-is:          Main.hs
+    build-depends:    containers >= 0.6 && < 0.7, split >= 0.2 && < 0.3
