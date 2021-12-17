@@ -119,3 +119,8 @@ executable day16
     hs-source-dirs:   src/Day16
     main-is:          Main.hs
     other-modules:    SimpleParse
+
+executable day17
+    import:           common
+    hs-source-dirs:   src/Day17
+    main-is:          Main.hs
