@@ -124,3 +124,8 @@ executable day17
     import:           common
     hs-source-dirs:   src/Day17
     main-is:          Main.hs
+
+executable day18
+    import:           common
+    hs-source-dirs:   src/Day18
+    main-is:          Main.hs
