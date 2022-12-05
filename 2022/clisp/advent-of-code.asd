@@ -7,4 +7,7 @@
   :version "0.0.1"
   :serial t
   :depends-on (#:str)
-  :components ((:file "day1")))
+  :components ((:file "day1")
+               (:file "day2")
+               (:file "day3")
+               (:file "day4")))
