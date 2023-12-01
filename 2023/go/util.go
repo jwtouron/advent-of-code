@@ -27,6 +27,6 @@ func readFileLines(path string, callback func(string)) error {
 	return nil
 }
 
-func printResult(expected interface{}, actual interface{}) {
+func printResult[T comparable](expected, actual T) {
 	fmt.Printf("Expected: %v, Actual: %v, %v\n", expected, actual, expected == actual)
 }
