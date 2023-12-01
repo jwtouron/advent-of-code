@@ -37,7 +37,7 @@ func part1() {
 	elves := solve()
 	max := slices.Max(elves)
 	expected := 72240
-	printResult(expected, max)
+	printEqualityTest(expected, max)
 }
 
 func part2() {
@@ -45,7 +45,7 @@ func part2() {
 	slices.SortFunc(elves, func(x int, y int) int { return y - x })
 	sum := elves[0] + elves[1] + elves[2]
 	expected := 210957
-	printResult(expected, sum)
+	printEqualityTest(expected, sum)
 }
 
 func main() {
