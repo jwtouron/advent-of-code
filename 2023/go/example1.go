@@ -26,10 +26,7 @@ func callback(elves *[]int) func(string) {
 
 func solve() []int {
 	elves := make([]int, 0)
-	err := readFileLines("../input/example1.txt", callback(&elves))
-	if err != nil {
-		log.Fatalln(err)
-	}
+	readFileLines("../input/example1.txt", callback(&elves))
 	return elves
 }
 

@@ -6,10 +6,10 @@ import (
 	"os"
 )
 
-func readFileLines(path string, callback func(string)) error {
+func readFileLines(path string, callback func(string)) {
 	file, err := os.Open(path)
 	if err != nil {
-		return err
+		panic(err)
 	}
 	defer file.Close()
 
@@ -21,10 +21,8 @@ func readFileLines(path string, callback func(string)) error {
 	}
 
 	if err := scanner.Err(); err != nil {
-		return err
+		panic(err)
 	}
-
-	return nil
 }
 
 func printEqualityTest[T comparable](expected, actual T) {
