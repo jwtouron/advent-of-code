@@ -1,4 +1,4 @@
-BINS=example1 day1 day2
+BINS=example1 day1 day2 day3
 
 all: $(BINS)
 .PHONY: all
