@@ -28,3 +28,7 @@ func readFileLines(path string, callback func(string)) {
 func printEqualityTest[T comparable](expected, actual T) {
 	fmt.Printf("Expected: %v, Actual: %v, Equal: %v\n", expected, actual, expected == actual)
 }
+
+func isDigit(b byte) bool {
+	return b >= 48 && b <= 57
+}

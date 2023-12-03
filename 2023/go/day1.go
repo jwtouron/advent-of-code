@@ -1,9 +1,5 @@
 package main
 
-func isDigit(b byte) bool {
-	return b >= 48 && b <= 57
-}
-
 func findFirstLastPart1(s string) (byte, byte) {
 	lineBytes := []byte(s)
 	var first byte
