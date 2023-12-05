@@ -3,8 +3,8 @@ use advent_of_code::*;
 
 fn get_input() -> Vec<String> {
     let mut v = Vec::with_capacity(1000);
-    for line in read_file_lines(env::args().nth(1).expect("Missing input path!").as_ref()).unwrap() {
-        v.push(line.unwrap());
+    for line in read_file_lines(env::args().nth(1).expect("Missing input path!").as_ref()) {
+        v.push(line);
     }
     v
 }
