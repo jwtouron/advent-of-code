@@ -4,6 +4,7 @@ import (
 	"regexp"
 	"strconv"
 	"strings"
+	"advent-of-code/utils"
 )
 
 var (
@@ -60,7 +61,7 @@ func parseGame(s string) game {
 
 func part1() {
 	var sum uint64
-	readFileLines("../input/day2.txt", func(line string) {
+	utils.ReadFileLines("../input/day2.txt", func(line string) {
 		game := parseGame(line)
 		valid := true
 		for _, handful := range game.handfuls {
@@ -73,12 +74,12 @@ func part1() {
 			sum += game.id
 		}
 	})
-	printEqualityTest(2879, sum)
+	utils.PrintEqualityTest(2879, sum)
 }
 
 func part2() {
 	var sum uint64
-	readFileLines("../input/day2.txt", func(line string) {
+	utils.ReadFileLines("../input/day2.txt", func(line string) {
 		game := parseGame(line)
 		var maxR, maxG, maxB uint64
 		for _, handful := range game.handfuls {
@@ -91,7 +92,7 @@ func part2() {
 		maxB = max(maxB, 1)
 		sum += maxR * maxG * maxB
 	})
-	printEqualityTest(65122, sum)
+	utils.PrintEqualityTest(65122, sum)
 }
 
 func main() {

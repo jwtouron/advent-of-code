@@ -4,6 +4,7 @@ import (
 	"log"
 	"slices"
 	"strconv"
+	"advent-of-code/utils"
 )
 
 func callback(elves *[]int) func(string) {
@@ -26,7 +27,7 @@ func callback(elves *[]int) func(string) {
 
 func solve() []int {
 	elves := make([]int, 0)
-	readFileLines("../input/example1.txt", callback(&elves))
+	utils.ReadFileLines("../input/example1.txt", callback(&elves))
 	return elves
 }
 
@@ -34,7 +35,7 @@ func part1() {
 	elves := solve()
 	max := slices.Max(elves)
 	expected := 72240
-	printEqualityTest(expected, max)
+	utils.PrintEqualityTest(expected, max)
 }
 
 func part2() {
@@ -42,7 +43,7 @@ func part2() {
 	slices.SortFunc(elves, func(x int, y int) int { return y - x })
 	sum := elves[0] + elves[1] + elves[2]
 	expected := 210957
-	printEqualityTest(expected, sum)
+	utils.PrintEqualityTest(expected, sum)
 }
 
 func main() {

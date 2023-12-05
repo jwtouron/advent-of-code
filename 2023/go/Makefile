@@ -1,9 +1,9 @@
-BINS=example1 day1 day2 day3 day4
+BINS=$(foreach item,example1 day1 day2 day3 day4,$(item)/$(item))
 
 all: $(BINS)
 .PHONY: all
 
-%: %.go util.go
+%: %.go
 	go build -o $@ $^
 
 clean:

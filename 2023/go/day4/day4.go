@@ -3,6 +3,7 @@ package main
 import (
 	"strconv"
 	"strings"
+	"advent-of-code/utils"
 )
 
 type card struct {
@@ -12,7 +13,7 @@ type card struct {
 
 func getInput() []card {
 	cards := make([]card, 0, 1000)
-	readFileLines("../input/day4.txt", func(line string) {
+	utils.ReadFileLines("../input/day4.txt", func(line string) {
 		parts1 := strings.Split(line, ": ")
 		parts2 := strings.Split(parts1[1], " | ")
 		winningNumbers := make(map[int]struct{}, 20)
@@ -63,14 +64,14 @@ func part1(input []card) {
 		score := scoreCard(getWinningNumbers(card))
 		sum += score
 	}
-	printEqualityTest(24542, sum)
+	utils.PrintEqualityTest(24542, sum)
 }
 
 func part2(input []card) {
 	cache := make(map[int]int, 1000)
 	sum := 0
 	cards := make([]int, 0, 1000)
-	for i, _ := range input {
+	for i := range input {
 		cards = append(cards, i)
 	}
 	for i := 0; i < len(cards); i++ {
@@ -87,7 +88,7 @@ func part2(input []card) {
 			cards = append(cards, j)
 		}
 	}
-	printEqualityTest(8736438, sum)
+	utils.PrintEqualityTest(8736438, sum)
 }
 
 func main() {

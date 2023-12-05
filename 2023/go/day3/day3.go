@@ -1,21 +1,22 @@
 package main
 
+import "advent-of-code/utils"
+
 func getInput() [][]byte {
 	lines := make([][]byte, 0, 100)
-	// readFileLines("day3_example.txt", func(line string) {
-	readFileLines("../input/day3.txt", func(line string) {
+	utils.ReadFileLines("../input/day3.txt", func(line string) {
 		lines = append(lines, []byte(line))
 	})
 	return lines
 }
 
 func isSymbol(b byte) bool {
-	return !isDigit(b) && b != byte('.')
+	return !utils.IsDigit(b) && b != byte('.')
 }
 
 func findNumberStart(line []byte, col int) int {
 	for ; col >= 0; col-- {
-		if !isDigit(line[col]) {
+		if !utils.IsDigit(line[col]) {
 			break
 		}
 	}
@@ -24,7 +25,7 @@ func findNumberStart(line []byte, col int) int {
 
 func findNumberEnd(line []byte, col int) int {
 	for ; col < len(line); col++ {
-		if !isDigit(line[col]) {
+		if !utils.IsDigit(line[col]) {
 			break
 		}
 	}
@@ -58,7 +59,7 @@ func part1(lines [][]byte) {
 		line := lines[r]
 		for c := 0; c < len(line); c++ {
 			b := line[c]
-			if isDigit(b) {
+			if utils.IsDigit(b) {
 				end := findNumberEnd(line, c)
 				if hasNearbySymbol(lines, r, c, end) {
 					sum += getNumberValue(line, c, end)
@@ -67,14 +68,14 @@ func part1(lines [][]byte) {
 			}
 		}
 	}
-	printEqualityTest(544433, sum)
+	utils.PrintEqualityTest(544433, sum)
 }
 
 func addNum(lines [][]byte, r, c int, m *map[uint64]bool) {
 	if r < 0 || r >= len(lines) || c < 0 || c >= len(lines[0]) {
 		return
 	}
-	if isDigit(lines[r][c]) {
+	if utils.IsDigit(lines[r][c]) {
 		start := findNumberStart(lines[r], c)
 		end := findNumberEnd(lines[r], c)
 		(*m)[getNumberValue(lines[r], start, end)] = true
@@ -107,7 +108,7 @@ func part2(lines [][]byte) {
 				nearbyNums := getNearbyNums(lines, r, c)
 				if len(nearbyNums) == 2 {
 					var s uint64 = 1
-					for k, _ := range nearbyNums {
+					for k := range nearbyNums {
 						s *= uint64(k)
 					}
 					sum += s
@@ -115,7 +116,7 @@ func part2(lines [][]byte) {
 			}
 		}
 	}
-	printEqualityTest(76314915, sum)
+	utils.PrintEqualityTest(76314915, sum)
 }
 
 func main() {

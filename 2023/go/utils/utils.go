@@ -1,4 +1,4 @@
-package main
+package utils
 
 import (
 	"bufio"
@@ -6,7 +6,7 @@ import (
 	"os"
 )
 
-func readFileLines(path string, callback func(string)) {
+func ReadFileLines(path string, callback func(string)) {
 	file, err := os.Open(path)
 	if err != nil {
 		panic(err)
@@ -25,10 +25,10 @@ func readFileLines(path string, callback func(string)) {
 	}
 }
 
-func printEqualityTest[T comparable](expected, actual T) {
+func PrintEqualityTest[T comparable](expected, actual T) {
 	fmt.Printf("Expected: %v, Actual: %v, Equal: %v\n", expected, actual, expected == actual)
 }
 
-func isDigit(b byte) bool {
+func IsDigit(b byte) bool {
 	return b >= 48 && b <= 57
 }

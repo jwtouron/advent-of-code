@@ -1,18 +1,22 @@
 package main
 
+import (
+	"advent-of-code/utils"
+)
+
 func findFirstLastPart1(s string) (byte, byte) {
 	lineBytes := []byte(s)
 	var first byte
 	var last byte
 	for _, b := range lineBytes {
-		if isDigit(b) {
+		if utils.IsDigit(b) {
 			first = b - 48
 			break
 		}
 	}
 	for i := len(lineBytes) - 1 ; i >= 0; i-- {
 		b := lineBytes[i]
-		if isDigit(b) {
+		if utils.IsDigit(b) {
 			last = b - 48
 			break
 		}
@@ -25,11 +29,11 @@ func findFirstLastPart1(s string) (byte, byte) {
 
 func part1() {
 	var sum uint64
-	readFileLines("../input/day1.txt", func(line string) {
+	utils.ReadFileLines("../input/day1.txt", func(line string) {
 		first, last := findFirstLastPart1(line)
 		sum += 10 * uint64(first) + uint64(last)
 	})
-	printEqualityTest(55090, sum)
+	utils.PrintEqualityTest(55090, sum)
 }
 
 func parseDigit(bytes []byte, idx int, digit string) bool {
@@ -46,7 +50,7 @@ func parseDigit(bytes []byte, idx int, digit string) bool {
 }
 
 func findDigit(bytes []byte, idx int) (byte, bool) {
-	if isDigit(bytes[idx]) {
+	if utils.IsDigit(bytes[idx]) {
 		return bytes[idx] - 48, true
 	} else if parseDigit(bytes, idx, "zero") {
 		return 0, true
@@ -97,11 +101,11 @@ func findFirstLastPart2(s string) (byte, byte) {
 
 func part2() {
 	var sum uint64
-	readFileLines("../input/day1.txt", func(line string) {
+	utils.ReadFileLines("../input/day1.txt", func(line string) {
 		first, last := findFirstLastPart2(line)
 		sum += 10 * uint64(first) + uint64(last)
 	})
-	printEqualityTest(54845, sum)
+	utils.PrintEqualityTest(54845, sum)
 }
 
 func main() {
