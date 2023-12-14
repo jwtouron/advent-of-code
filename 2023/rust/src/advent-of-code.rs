@@ -29,9 +29,9 @@ pub fn read_file_lines(path: &str) -> Lines {
     Lines::new(reader.lines())
 }
 
-pub fn print_equality_test<T>(expected: T, actual: T)
+pub fn print_equality_test<T>(label: &str, expected: T, actual: T)
     where T: PartialEq + Display
 {
-    println!("Expected: {expected}, Actual: {actual}, Equal: {}", expected == actual)
+    println!("{label}Expected: {expected}, Actual: {actual}, Equal: {}", expected == actual)
 }
 

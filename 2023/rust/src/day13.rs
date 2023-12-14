@@ -70,12 +70,12 @@ fn solve(patterns: &Patterns, badness: i64) -> usize {
 
 fn part1(patterns: &Patterns) {
     let sum = solve(patterns, 0);
-    print_equality_test(27664, sum);
+    print_equality_test("Part 1: ", 27664, sum);
 }
 
 fn part2(patterns: &Patterns) {
     let sum = solve(patterns, 1);
-    print_equality_test(33991, sum);
+    print_equality_test("Part 2: ", 33991, sum);
 }
 
 fn main() {

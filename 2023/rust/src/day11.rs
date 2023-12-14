@@ -104,12 +104,12 @@ fn solve(input: &Input, expand_factor: usize) -> usize {
 
 fn part1(input: &Input) {
     let sum = solve(&input, 1);
-    print_equality_test(10494813, sum);
+    print_equality_test("Part 1: ", 10494813, sum);
 }
 
 fn part2(input: &Input) {
     let sum = solve(&input, 999999);
-    print_equality_test(840988812853, sum);
+    print_equality_test("Part 2: ", 840988812853, sum);
 }
 
 fn main() {

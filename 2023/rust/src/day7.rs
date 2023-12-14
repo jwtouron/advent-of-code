@@ -154,7 +154,7 @@ fn part1(hands: &mut Vec<Hand>) {
         ]);
     hands.sort_by(|h1, h2| compare_hands(h1, h2, &card_rankings));
     let sum = (1 ..= hands.len()).zip(hands.iter()).fold(0, |acc, (i, hand)| acc + hand.bid * i as u64);
-    print_equality_test(250058342, sum);
+    print_equality_test("Part 1: ", 250058342, sum);
 }
 
 fn part2(hands: &mut Vec<Hand>) {
@@ -179,7 +179,7 @@ fn part2(hands: &mut Vec<Hand>) {
     }
     hands.sort_by(|h1, h2| compare_hands(h1, h2, &card_rankings));
     let sum = (1 ..= hands.len()).zip(hands.iter()).fold(0, |acc, (i, hand)| acc + hand.bid * i as u64);
-    print_equality_test(250506580, sum);
+    print_equality_test("Part 2: ", 250506580, sum);
 }
 
 fn main() {

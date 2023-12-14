@@ -103,7 +103,7 @@ fn step_until_looped(input: &Input) -> StepState {
 }
 
 fn part1(step_state: &StepState) {
-    print_equality_test(6754, step_state.path.len() / 2);
+    print_equality_test("Part 1: ", 6754, step_state.path.len() / 2);
 }
 
 fn part2(step_state: &StepState) {
@@ -121,7 +121,7 @@ fn part2(step_state: &StepState) {
             }
         }
     }
-    print_equality_test(567, inside_count);
+    print_equality_test("Part 2: ", 567, inside_count);
 }
 
 fn main() {

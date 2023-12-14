@@ -75,7 +75,7 @@ fn part1(puzzle_map: &PuzzleMap) {
             steps += 1;
         }
     }
-    print_equality_test(19099, steps);
+    print_equality_test("Part 1: ", 19099, steps);
 }
 
 fn part2(puzzle_map: &PuzzleMap) {
@@ -99,7 +99,7 @@ fn part2(puzzle_map: &PuzzleMap) {
     for i in 1..node_steps.len() {
         steps = lcm(steps, node_steps[i]);
     }
-    print_equality_test(17099847107071, steps);
+    print_equality_test("Part 2: ", 17099847107071, steps);
 }
 
 fn main() {

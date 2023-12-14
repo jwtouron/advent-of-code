@@ -51,7 +51,7 @@ fn part1(races: &Races) {
     for (time, distance) in races.times.iter().zip(races.distances.iter()) {
         sum *= calc_num_winners(*time, *distance);
     }
-    print_equality_test(220320, sum);
+    print_equality_test("Part 1: ", 220320, sum);
 }
 
 fn part2(races: &Races) {
@@ -62,7 +62,7 @@ fn part2(races: &Races) {
         .fold("".to_string(), |acc, x| acc + &x.to_string())
         .parse().unwrap();
     let sum = calc_num_winners(time, distance);
-    print_equality_test(34454850, sum);
+    print_equality_test("Part 2: ", 34454850, sum);
 }
 
 fn main() {

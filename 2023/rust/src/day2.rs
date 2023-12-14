@@ -60,7 +60,7 @@ fn part1(games: &Vec<Game>) {
             }
         })
     .sum();
-    print_equality_test(2879, id_sum);
+    print_equality_test("Part 1: ", 2879, id_sum);
 }
 
 fn part2(games: &Vec<Game>) {
@@ -75,7 +75,7 @@ fn part2(games: &Vec<Game>) {
             cs.r * cs.g * cs.b
         })
     .sum();
-    print_equality_test(65122, sum);
+    print_equality_test("Part 2: ", 65122, sum);
 }
 
 fn main() {

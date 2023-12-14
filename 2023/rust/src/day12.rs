@@ -62,7 +62,7 @@ fn part1(input: &Input) {
         let mut cache = HashMap::with_capacity(1000);
         count += solve(&row.springs, 0, &row.sizes, 0, 0, &mut cache);
     }
-    print_equality_test(7191, count);
+    print_equality_test("Part 1: ", 7191, count);
 }
 
 fn part2(input: &Input) {
@@ -77,7 +77,7 @@ fn part2(input: &Input) {
         let sizes = row.sizes.repeat(5);
         count += solve(&springs, 0, &sizes, 0, 0, &mut cache);
     }
-    print_equality_test(6512849198636, count);
+    print_equality_test("Part 2: ", 6512849198636, count);
 }
 
 fn main() {

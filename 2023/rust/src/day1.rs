@@ -22,7 +22,7 @@ fn part1(input: &Vec<String>) {
         num.push(*digits.last().unwrap());
         sum += num.parse::<u64>().unwrap();
     }
-    print_equality_test(55090, sum)
+    print_equality_test("Part 1: ", 55090, sum)
 }
 
 fn part2(input: &Vec<String>) {
@@ -58,7 +58,7 @@ fn part2(input: &Vec<String>) {
         }
         sum += found_digits.first().unwrap() * 10 + found_digits.last().unwrap();
     }
-    print_equality_test(54845, sum);
+    print_equality_test("Part 2: ", 54845, sum);
 }
 
 fn main() {

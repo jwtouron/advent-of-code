@@ -130,7 +130,7 @@ fn find_location(seed: u64, almanac: &Almanac) -> u64 {
 
 fn part1(almanac: &Almanac) {
     let lowest = almanac.seeds.iter().map(|seed| find_location(*seed, &almanac)).min().unwrap();
-    print_equality_test(389056265, lowest);
+    print_equality_test("Part 1: ", 389056265, lowest);
 }
 
 #[derive(Copy, Clone)]
@@ -222,7 +222,7 @@ fn part2(almanac: &Almanac) {
     for rp in input_intervals.iter() {
         lowest = lowest.min(rp.start)
     }
-    print_equality_test(137516820, lowest);
+    print_equality_test("Part 2: ", 137516820, lowest);
 }
 
 fn main() {
