@@ -6,6 +6,7 @@ edition = "2021"
 # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
 
 [dependencies]
+num = "0.4.1"
 pathfinding = "4.6.0"
 
 [[bin]]
@@ -63,6 +64,10 @@ path = "src/day16.rs"
 [[bin]]
 name = "day17"
 path = "src/day17.rs"
+
+[[bin]]
+name = "day18"
+path = "src/day18.rs"
 
 [lib]
 path = "src/advent-of-code.rs"
