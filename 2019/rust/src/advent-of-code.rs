@@ -1,7 +1,11 @@
+// This file requires the "num" crate
+
 use std::fmt::Display;
 use std::fs::File;
 use std::io;
 use std::io::{BufRead, BufReader};
+use std::ops::Sub;
+use num::Signed;
 
 pub struct Lines {
     io_lines: io::Lines<BufReader<File>>,
@@ -35,3 +39,9 @@ pub fn print_equality_test<T>(label: &str, expected: T, actual: T)
     println!("{label}Expected: {expected}, Actual: {actual}, Equal: {}", expected == actual)
 }
 
+pub fn manhattan_distance<T>(x: &(T, T), y: &(T, T)) -> T
+where
+    T: Sub + Signed + Copy,
+{
+    (x.0 - y.0).abs() + (x.1 - y.1).abs()
+}
