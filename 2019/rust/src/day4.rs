@@ -1,3 +1,4 @@
+use advent_of_code::*;
 use std::marker::PhantomData;
 
 #[derive(Debug)]
@@ -50,10 +51,57 @@ impl<'a> Iterator for NumberIterator<'a> {
     }
 }
 
-fn main() {
-    println!("hello");
-    println!("{:?}", NumberIterator::new("123456", "123458"));
-    for num in NumberIterator::new("123456", "123458") {
-        println!("{num:?}");
+fn all_increasing(digits: &[u8; 6]) -> bool {
+    for i in 0..5 {
+        if digits[i] > digits[i+1] {
+            return false
+        }
     }
+    true
+}
+
+fn two_equal(digits: &[u8; 6]) -> bool {
+    for i in 0..5 {
+        if digits[i] == digits[i+1] {
+            return true
+        }
+    }
+    false
+}
+
+fn exactly_two_equal(digits: &[u8; 6]) -> bool {
+    for i in 0..5 {
+        if digits[i] == digits[i+1] {
+            if i == 4 {
+                return digits[3] != digits[4]
+            }
+            if digits[i+1] != digits[i+2] && (i == 0 || digits[i-1] != digits[i]) {
+                return true
+            }
+        }
+    }
+    false
+}
+
+fn part1(iter: NumberIterator) {
+    let sum = iter
+        .filter(|ds| all_increasing(ds))
+        .filter(|ds| two_equal(ds))
+        .count();
+    print_equality_test("Part 1: ", 1625, sum);
+}
+
+fn part2(iter: NumberIterator) {
+    let sum = iter
+        .filter(|ds| all_increasing(ds))
+        .filter(|ds| exactly_two_equal(ds))
+        .count();
+    print_equality_test("Part 2: ", 1111, sum);
+}
+
+fn main() {
+    let first = "171309";
+    let last = "643603";
+    part1(NumberIterator::new(first, last));
+    part2(NumberIterator::new(first, last));
 }
