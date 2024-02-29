@@ -1,3 +1,4 @@
+#![allow(dead_code)]
 // This file requires the "num" crate
 
 use std::fmt::Display;

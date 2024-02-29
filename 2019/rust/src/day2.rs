@@ -1,3 +1,5 @@
+mod advent_of_code;
+
 use advent_of_code::*;
 use std::env;
 use std::fs;

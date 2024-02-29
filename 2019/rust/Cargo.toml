@@ -24,5 +24,3 @@ path = "src/day3.rs"
 name = "day4"
 path = "src/day4.rs"
 
-[lib]
-path = "src/advent-of-code.rs"
