@@ -7,6 +7,7 @@ edition = "2021"
 
 [dependencies]
 num = "0.4.1"
+petgraph = "0.6.4"
 
 [[bin]]
 name = "day1"
@@ -27,3 +28,7 @@ path = "src/day4.rs"
 [[bin]]
 name = "day5"
 path = "src/day5.rs"
+
+[[bin]]
+name = "day6"
+path = "src/day6.rs"
