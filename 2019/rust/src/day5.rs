@@ -5,15 +5,15 @@ use advent_of_code::*;
 use intcode::*;
 
 fn part1(program: Vec<i64>) {
-    let mut comp = IntcodeComputer::new(program, Some(1));
+    let mut comp = IntcodeComputer::with_inputs(program, [1]);
     comp.run();
-    print_equality_test("Part 1: ", 3122865, comp.output().unwrap());
+    print_equality_test("Part 1: ", 3122865, *comp.outputs().back().unwrap());
 }
 
 fn part2(program: Vec<i64>) {
-    let mut comp = IntcodeComputer::new(program, Some(5));
+    let mut comp = IntcodeComputer::with_inputs(program, [5]);
     comp.run();
-    print_equality_test("Part 2: ", 773660, comp.output().unwrap());
+    print_equality_test("Part 2: ", 773660, *comp.outputs().back().unwrap());
 }
 
 fn main() {

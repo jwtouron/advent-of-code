@@ -9,7 +9,7 @@ use intcode::IntcodeComputer;
 fn part1(mut program: Vec<i64>) {
     program[1] = 12;
     program[2] = 2;
-    let mut comp = IntcodeComputer::new(program, None);
+    let mut comp = IntcodeComputer::new(program);
     comp.run();
     print_equality_test("Part 1: ", 6627023, comp.memory()[0]);
 }
@@ -22,7 +22,7 @@ fn part2(program: Vec<i64>) {
             let mut program = program.clone();
             program[1] = i;
             program[2] = j;
-            let mut comp = IntcodeComputer::new(program, None);
+            let mut comp = IntcodeComputer::new(program);
             comp.run();
             if comp.memory()[0] == 19690720 {
                 result = 100 * i + j;

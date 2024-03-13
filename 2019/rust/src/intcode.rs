@@ -1,5 +1,6 @@
 #![allow(dead_code)]
 
+use std::collections::VecDeque;
 use std::convert::TryFrom;
 
 #[derive(Debug, PartialEq)]
@@ -56,14 +57,13 @@ impl Instruction {
                 computer.ip += 4;
             }
             Self::Input(param) => {
-                let input = computer.input.unwrap();
-                computer.input = None;
+                let input = computer.inputs.pop_front().expect("Missing input");
                 computer.memory[param.value as usize] = input;
                 computer.ip += 2;
             }
             Self::Output(param) => {
                 let param = param.get(computer.memory.as_mut_slice());
-                computer.output = Some( param );
+                computer.outputs.push_back(param);
                 computer.ip += 2;
             }
             Self::JumpIfTrue(p1, p2) => {
@@ -144,16 +144,23 @@ impl TryFrom<&[i64]> for Instruction {
 pub struct IntcodeComputer {
     memory: Vec<i64>,
     ip: usize,
-    input: Option<i64>,
-    output: Option<i64>,
+    inputs: VecDeque<i64>,
+    outputs: VecDeque<i64>,
 }
 
 impl IntcodeComputer {
-    pub fn new(memory: Vec<i64>, input: Option<i64>) -> Self {
-        Self { memory, ip: 0, input, output: None }
+    pub fn new(memory: Vec<i64>) -> Self {
+        Self { memory, ip: 0, inputs: VecDeque::new(), outputs: VecDeque::new() }
     }
 
-    fn is_halted(&self) -> bool {
+    pub fn with_inputs<I>(memory: Vec<i64>, inputs: I) -> Self
+    where
+        I: IntoIterator<Item = i64>,
+    {
+        Self { memory, ip: 0, inputs: VecDeque::from_iter(inputs.into_iter()), outputs: VecDeque::new() }
+    }
+
+    pub fn is_halted(&self) -> bool {
         let instr = Instruction::try_from(&self.memory[self.ip..]);
         instr == Ok(Instruction::Halt)
     }
@@ -166,7 +173,14 @@ impl IntcodeComputer {
     }
 
     pub fn run(&mut self) {
-        while !self.is_halted() {
+        self.run_until(|c| c.is_halted());
+    }
+
+    pub fn run_until<F>(&mut self, f: F)
+    where
+        F: Fn(&IntcodeComputer) -> bool
+    {
+        while !f(&self) {
             self.step();
         }
     }
@@ -175,7 +189,15 @@ impl IntcodeComputer {
         &self.memory
     }
 
-    pub fn output(&self) -> &Option<i64> {
-        &self.output
+    pub fn outputs(&self) -> &VecDeque<i64> {
+        &self.outputs
+    }
+
+    pub fn outputs_pop(&mut self) -> Option<i64> {
+        self.outputs.pop_front()
+    }
+
+    pub fn inputs_push(&mut self, n: i64) {
+        self.inputs.push_back(n);
     }
 }
