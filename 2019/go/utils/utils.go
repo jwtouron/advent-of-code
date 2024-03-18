@@ -20,6 +20,18 @@ func PrintEqualityTest[T comparable](label string, expected, actual T) {
 	fmt.Printf("%sExpected: %v, Actual: %v, Equal: %v\n", label, expected, actual, expected == actual)
 }
 
+func ReadArg1Or(defaultPath string) (string, error) {
+	path := defaultPath
+	if len(os.Args) > 1 {
+		path = os.Args[1]
+	}
+	bytes, err := os.ReadFile(path)
+	if err != nil {
+		return "", nil
+	}
+	return string(bytes), nil
+}
+
 func ReadFileLines(path string, callback func(string)) {
 	file, err := os.Open(path)
 	if err != nil {
