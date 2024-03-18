@@ -6,6 +6,20 @@ import (
 	"os"
 )
 
+func Assert(cond bool, format string, a ...any) {
+	if !cond {
+		panic(fmt.Sprintf(format, a...))
+	}
+}
+
+func IsDigit(b byte) bool {
+	return b >= 48 && b <= 57
+}
+
+func PrintEqualityTest[T comparable](label string, expected, actual T) {
+	fmt.Printf("%sExpected: %v, Actual: %v, Equal: %v\n", label, expected, actual, expected == actual)
+}
+
 func ReadFileLines(path string, callback func(string)) {
 	file, err := os.Open(path)
 	if err != nil {
@@ -23,12 +37,4 @@ func ReadFileLines(path string, callback func(string)) {
 	if err := scanner.Err(); err != nil {
 		panic(err)
 	}
-}
-
-func PrintEqualityTest[T comparable](label string, expected, actual T) {
-	fmt.Printf("%sExpected: %v, Actual: %v, Equal: %v\n", label, expected, actual, expected == actual)
-}
-
-func IsDigit(b byte) bool {
-	return b >= 48 && b <= 57
 }

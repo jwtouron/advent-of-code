@@ -1,4 +1,4 @@
-BINS=$(foreach item,day1,$(item)/$(item))
+BINS=$(foreach item,day1 day2,$(item)/$(item))
 
 all: $(BINS)
 .PHONY: all
