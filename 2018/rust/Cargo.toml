@@ -7,6 +7,7 @@ edition = "2021"
 
 [dependencies]
 num = "0.4.1"
+regex = "1.10.4"
 
 [[bin]]
 name = "day1"
@@ -19,3 +20,7 @@ path = "src/day2.rs"
 [[bin]]
 name = "day3"
 path = "src/day3.rs"
+
+[[bin]]
+name = "day4"
+path = "src/day4.rs"
