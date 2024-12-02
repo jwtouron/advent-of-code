@@ -1,3 +1,3 @@
-module advent-of-code-2024
+module aoc
 
 go 1.23.2
