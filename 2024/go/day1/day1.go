@@ -2,28 +2,28 @@ package main
 
 import (
 	"aoc/internal/util"
-	goiter "iter"
+	"iter"
 	"math"
 	"slices"
 	"strings"
 )
 
-type Pair[A, B any] struct {
+type Zipped2[A, B any] struct {
 	a A
 	b B
 }
 
-func Zip[A, B any](as []A, bs []B) goiter.Seq[Pair[A, B]] {
-	return func(yield func(Pair[A, B]) bool) {
+func Zip2[A, B any](as []A, bs []B) iter.Seq[Zipped2[A, B]] {
+	return func(yield func(Zipped2[A, B]) bool) {
 		for i := 0; i < len(as) && i < len(bs); i++ {
-			if !yield(Pair[A, B]{as[i], bs[i]}) {
+			if !yield(Zipped2[A, B]{as[i], bs[i]}) {
 				return
 			}
 		}
 	}
 }
 
-func part1(lines []Pair[int64, int64]) int {
+func part1(lines []Zipped2[int64, int64]) int {
 	lefts := []int64{}
 	rights := []int64{}
 
@@ -37,14 +37,14 @@ func part1(lines []Pair[int64, int64]) int {
 
 	sum := 0
 
-	for pair := range Zip(lefts, rights) {
+	for pair := range Zip2(lefts, rights) {
 		sum += int(math.Abs(float64(pair.a - pair.b)))
 	}
 
 	return sum
 }
 
-func part2(lines []Pair[int64, int64]) int64 {
+func part2(lines []Zipped2[int64, int64]) int64 {
 	counts := make(map[int64]int64, len(lines))
 
 	for _, line := range lines {
@@ -63,11 +63,11 @@ func part2(lines []Pair[int64, int64]) int64 {
 func main() {
 	path := util.GetInputPath(1)
 
-	lines := util.CollectInput(path, func(line string) Pair[int64, int64] {
+	lines, _ := util.CollectInput(path, func(line string) Zipped2[int64, int64] {
 		parts := strings.Split(line, " ")
 		left := util.MustParseInt(parts[0], 10, 64)
 		right := util.MustParseInt(parts[len(parts)-1], 10, 64)
-		return Pair[int64, int64]{left, right}
+		return Zipped2[int64, int64]{left, right}
 	})
 
 	util.AssertPuzzlePart(1, 1646452, part1(lines))

@@ -59,7 +59,7 @@ func part2(nums [][]int64) {
 
 func main() {
 	path := util.GetInputPath(2)
-	nums := util.CollectInput(path, func(line string) []int64 {
+	nums, _ := util.CollectInput(path, func(line string) []int64 {
 		parts := strings.Split(line, " ")
 		nums := make([]int64, len(parts))
 		for i := range parts {

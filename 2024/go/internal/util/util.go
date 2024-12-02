@@ -12,13 +12,13 @@ func AssertPuzzlePart[T comparable](part int, expected T, actual T) {
 	fmt.Printf("Part %d: Expected: %v, Actual: %v, Success: %v\n", part, expected, actual, expected == actual)
 }
 
-func CollectInput[T any](path string, transform func(string) T) []T {
+func CollectInput[T any](path string, transform func(string) T) ([]T, error) {
 	iter := iter.NewFileLineIter(path)
 	result := make([]T, 0)
 	for line := range iter.Run() {
 		result = append(result, transform(line))
 	}
-	return result
+	return result, iter.Err()
 }
 
 func GetInputPath(day int) string {
