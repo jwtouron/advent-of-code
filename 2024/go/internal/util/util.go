@@ -28,6 +28,12 @@ func GetInputPath(day int) string {
 	return fmt.Sprintf("../input/day%d.txt", day)
 }
 
+func MustAtoi(s string) int {
+	i, err := strconv.Atoi(s)
+	errors.Assert(err == nil, "Bad parse: %s", s)
+	return i
+}
+
 func MustParseInt(s string, base int, bitSize int) int64 {
 	i, err := strconv.ParseInt(s, base, bitSize)
 	errors.Assert(err == nil, "Bad parse: %s", s)
