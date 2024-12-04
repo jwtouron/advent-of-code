@@ -1,8 +1,8 @@
 package util
 
 import (
-	"aoc/internal/errors"
-	"aoc/internal/iter"
+	"aoc/util/errors"
+	"aoc/util/iter"
 	"fmt"
 	"os"
 	"strconv"

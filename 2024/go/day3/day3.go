@@ -1,8 +1,8 @@
 package main
 
 import (
-	"aoc/internal/errors"
-	"aoc/internal/util"
+	"aoc/util"
+	"aoc/util/errors"
 	"regexp"
 	"slices"
 )

@@ -1,7 +1,7 @@
 package main
 
 import (
-	"aoc/internal/util"
+	"aoc/util"
 	"iter"
 	"math"
 	"slices"
