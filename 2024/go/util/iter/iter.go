@@ -6,24 +6,18 @@ import (
 	"os"
 )
 
-type FileLineIter struct {
-	path string
-	err error
-}
-
-func NewFileLineIter(path string) FileLineIter {
-	return FileLineIter{path: path}
-}
-
-func (iter *FileLineIter) Err() error {
-	return iter.err
-}
-
-func (iter *FileLineIter) Run() iter.Seq[string] {
+func FileLines(path string, err *error) iter.Seq[string] {
 	return func(yield func(string) bool) {
+		var errLocal error
+		defer func() {
+			if err != nil && errLocal != nil { 
+				*err = errLocal
+			}
+		}()
+
 		var file *os.File
-		file, iter.err = os.Open(iter.path)
-		if iter.err != nil {
+		file, errLocal = os.Open(path)
+		if errLocal != nil {
 			return
 		}
 
@@ -36,6 +30,6 @@ func (iter *FileLineIter) Run() iter.Seq[string] {
 			}
 		}
 
-		iter.err = scanner.Err()
+		errLocal = scanner.Err()
 	}
 }
