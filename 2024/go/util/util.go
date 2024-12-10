@@ -4,6 +4,7 @@ import (
 	"aoc/util/errors"
 	"aoc/util/iter"
 	"fmt"
+	goiter "iter"
 	"os"
 	"strconv"
 )
@@ -19,6 +20,32 @@ func CollectInput[T any](path string, transform func(string) T) ([]T, error) {
 		result = append(result, transform(line))
 	}
 	return result, err
+}
+
+func dfsHelper[T comparable](path []T, neighbors func(T) goiter.Seq[T], atGoal func(T) bool, yield func([]T) bool) bool {
+	if atGoal(path[len(path) - 1]) {
+		if !yield(path) {
+			return false
+		}
+	}
+
+	for neighbor := range neighbors(path[len(path) - 1]) {
+		path = append(path, neighbor)
+		shouldContinue := dfsHelper(path, neighbors, atGoal, yield)
+		path = path[:len(path) - 1]
+		if !shouldContinue {
+			return false
+		}
+	}
+
+	return true
+}
+
+func DFS[T comparable](start T, neighbors func (T) goiter.Seq[T], atGoal func(T) bool) goiter.Seq[[]T] {
+	return func(yield func([]T) bool) {
+		path := []T{start}
+		dfsHelper(path, neighbors, atGoal, yield)
+	}
 }
 
 func GetInputPath(day int) string {
