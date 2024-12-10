@@ -2,6 +2,7 @@ package main
 
 import (
 	"aoc/util"
+	"iter"
 	"slices"
 )
 
@@ -40,33 +41,34 @@ func part1(input []int) {
 	util.AssertPuzzlePart(1, 6607511583593, checksum)
 }
 
-func nextFile(mem []int, idx int) (begin int, end int) {
-	for end = idx; mem[end] == -1; end-- {
-	}
-
-	for begin = end; begin >= 0 && mem[begin] == mem[end]; begin-- {
-	}
-	begin++
-
-	return
+type file struct {
+	index, size int
 }
 
-func findEmpty(mem []int, n int) int {
-	for i := 0; i < len(mem) - n; i++ {
-		if mem[i] == -1 {
-			var j int
-			for j = i; j < len(mem) && mem[j] == -1; j++ {
+func iterFiles(mem []int) iter.Seq[file] {
+	return func(yield func(file) bool) {
+		var i int
+		j := len(mem) - 1
+		for i >= 0 && j >= 0 {
+			for ; mem[j] == -1; j-- {
 			}
-			if j - i >= n {
-				return i
+			for i = j; i >= 0 && mem[i] == mem[j]; i-- {
 			}
+			i++
+			if !yield(file{i, j - i + 1}) {
+				return
+			}
+			j = i - 1
 		}
 	}
-	return -1
 }
 
 func part2(input []int) {
 	compacted := make([]int, 0, 200000)
+
+	empties := make([][]int, 10)
+
+	index := 0
 
 	for i := range input {
 		if i % 2 == 0 {
@@ -77,23 +79,34 @@ func part2(input []int) {
 			for range input[i] {
 				compacted = append(compacted, -1)
 			}
+			empties[input[i]] = append(empties[input[i]], index)
 		}
+		index += input[i]
 	}
 
-	for i := len(compacted) - 1; i >= 0; {
-		begin, end := nextFile(compacted, i)
-
-		val := compacted[begin]
-
-		emptyIdx := findEmpty(compacted, end - begin + 1)
-		if emptyIdx > -1 && emptyIdx < begin {
-			for j := range end - begin + 1 {
-				compacted[emptyIdx + j] = val
-				compacted[begin + j] = -1
+	for file := range iterFiles(compacted) {
+		minIndex := len(compacted)
+		minSize := -1
+		for i := file.size; i < 10; i++ {
+			if len(empties[i]) > 0 && empties[i][0] < minIndex && empties[i][0] < file.index {
+				minIndex = empties[i][0]
+				minSize = i
 			}
 		}
+		if minIndex < len(compacted) {
+			for i := range file.size {
+				compacted[minIndex + i] = compacted[file.index + i]
+				compacted[file.index + i] = -1
 
-		i = begin - 1
+			}
+			empties[minSize] = slices.Delete(empties[minSize], 0, 1)
+			if minSize > file.size {
+				i := minSize - file.size
+				v := minIndex + file.size
+				j, _ := slices.BinarySearch(empties[i], v)
+				empties[i] = slices.Insert(empties[i], j, v)
+			}
+		}
 	}
 
 	checksum := 0
