@@ -69,8 +69,7 @@ func main() {
 
 	trailheads := make([]coord, 0)
 
-	row := 0
-	grid, _ := util.CollectInput(path, func(line string) []int {
+	grid, _ := util.CollectInput(path, func(row int, line string) []int {
 		res := make([]int, 0, len(line))
 		for col, ch := range line {
 			coord := coord{X: row, Y: col}
@@ -79,7 +78,6 @@ func main() {
 				trailheads = append(trailheads, coord)
 			}
 		}
-		row++
 		return res
 	})
 

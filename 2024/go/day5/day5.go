@@ -61,7 +61,7 @@ func main() {
 	pages := make([][]int, 0)
 
 	parsingRules := true
-	util.CollectInput(path, func(line string) int {
+	util.CollectInput(path, func(_ int, line string) int {
 		if line != "" {
 			if parsingRules {
 				parts := strings.Split(line, "|")

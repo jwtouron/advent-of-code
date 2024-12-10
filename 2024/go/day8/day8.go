@@ -93,7 +93,7 @@ func part2(grid [][]rune, antennas map[rune]map[coord]dummy) {
 		}
 	}
 
-	util.AssertPuzzlePart(1, 958, len(antinodes))
+	util.AssertPuzzlePart(2, 958, len(antinodes))
 }
 
 func main() {
@@ -101,8 +101,7 @@ func main() {
 
 	antennas := make(map[rune]map[coord]dummy)
 
-	row := 0
-	grid, _ := util.CollectInput(path, func (line string) []rune {
+	grid, _ := util.CollectInput(path, func (row int, line string) []rune {
 		res := make([]rune, 0)
 		for col, r := range line {
 			res = append(res, r)
@@ -116,7 +115,6 @@ func main() {
 				}
 			}
 		}
-		row++
 		return res
 	})
 

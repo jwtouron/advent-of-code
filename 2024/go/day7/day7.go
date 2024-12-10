@@ -65,13 +65,13 @@ func part2(equations []equation) {
 		}
 	}
 
-	util.AssertPuzzlePart(1, 59002246504791, sum)
+	util.AssertPuzzlePart(2, 59002246504791, sum)
 }
 
 func main() {
 	path := util.GetInputPath(7)
 
-	equations, _ := util.CollectInput(path, func(line string) equation {
+	equations, _ := util.CollectInput(path, func(_ int, line string) equation {
 		parts := strings.Split(line, ": ")
 		nums := make([]int, 0)
 		for _, part := range strings.Split(parts[1], " ") {

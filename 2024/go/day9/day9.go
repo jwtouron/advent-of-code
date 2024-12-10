@@ -110,7 +110,7 @@ func part2(input []int) {
 func main() {
 	path := util.GetInputPath(9)
 
-	lines, _ := util.CollectInput(path, func (line string) []int {
+	lines, _ := util.CollectInput(path, func(_ int, line string) []int {
 		res := make([]int, 0, 20000)
 		for _, c := range line {
 			res = append(res, int(c) - 48)

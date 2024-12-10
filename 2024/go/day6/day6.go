@@ -94,9 +94,8 @@ func part2(path map[vec2]map[vec2]dummy, lab [][]rune, startPos vec2) {
 func main() {
 	path := util.GetInputPath(6)
 	guard := guard{}
-	row := 0
 	startPos := vec2{}
-	lab, _ := util.CollectInput(path, func (line string) []rune {
+	lab, _ := util.CollectInput(path, func(row int, line string) []rune {
 		res := make([]rune, 0, len(line))
 		for col, r := range line {
 			res = append(res, r)
@@ -105,7 +104,6 @@ func main() {
 				guard = newGuard(startPos)
 			}
 		}
-		row++
 		return res
 	})
 

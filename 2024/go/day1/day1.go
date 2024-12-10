@@ -63,7 +63,7 @@ func part2(lines []Zipped2[int64, int64]) int64 {
 func main() {
 	path := util.GetInputPath(1)
 
-	lines, _ := util.CollectInput(path, func(line string) Zipped2[int64, int64] {
+	lines, _ := util.CollectInput(path, func(_ int, line string) Zipped2[int64, int64] {
 		parts := strings.Split(line, " ")
 		left := util.MustParseInt(parts[0], 10, 64)
 		right := util.MustParseInt(parts[len(parts)-1], 10, 64)

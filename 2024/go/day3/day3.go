@@ -48,7 +48,7 @@ func part2(instrs []instruction) {
 	util.AssertPuzzlePart(2, 83595109, sum)
 }
 
-func parseInstructions(s string) []instruction {
+func parseInstructions(_ int, s string) []instruction {
 	result := []instruction{}
 	for _, match := range regex.FindAllStringSubmatch(s, -1) {
 		if match[1] == "mul" {

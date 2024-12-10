@@ -53,7 +53,7 @@ func part2(puzzle [][]rune) {
 
 func main() {
 	path := util.GetInputPath(4)
-	puzzle, _ := util.CollectInput(path, func(line string) []rune {
+	puzzle, _ := util.CollectInput(path, func(_ int, line string) []rune {
 		chars := make([]rune, 0, len(line))
 		for _, c := range line {
 			chars = append(chars, c)
