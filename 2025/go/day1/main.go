@@ -1,10 +1,8 @@
 package main
 
 import (
-	"bufio"
-	"fmt"
-	"os"
 	"strconv"
+	"gitlab.com/jwtouron/advent-of-code/2025/internal/aoc"
 )
 
 const (
@@ -18,7 +16,7 @@ type rotation struct {
 
 func parseRotation(s string) rotation {
 	dir, dist0 := s[0:1], s[1:]
-	dist1 := Must1(strconv.Atoi(dist0))
+	dist1 := aoc.Must1(strconv.Atoi(dist0))
 	if dir == "L" {
 		return rotation{Left, dist1}
 	} else {
@@ -40,7 +38,7 @@ func part1(rotations []rotation) {
 		}
 	}
 
-	PrintAnswer(1191, count)
+	aoc.PrintAnswer("Part 1", 1191, count)
 }
 
 func part2(rotations []rotation) {
@@ -62,57 +60,15 @@ func part2(rotations []rotation) {
 		pos = newPos
 	}
 
-	PrintAnswer(6858, count)
+	aoc.PrintAnswer("Part 2", 6858, count)
 }
 
 func main() {
 	rotations := make([]rotation, 0, 1000)
-	Must0(ReadFileLines(InputPath(1), func(line string) {
+	aoc.Must0(aoc.ReadFileLines(aoc.InputPath(1), func(line string) {
 		rotations = append(rotations, parseRotation(line))
 	}))
 
 	part1(rotations)
 	part2(rotations)
-}
-
-func PrintAnswer[T comparable](expected T, actual T) {
-	fmt.Printf("Expected: %v, Actual: %v, Correct: %v\n", expected, actual, expected == actual)
-}
-
-func Must0(err error) {
-	if err != nil {
-		panic(err)
-	}
-}
-
-func Must1[T any](x T, err error) T {
-	if err != nil {
-		panic(err)
-	}
-	return x
-}
-
-func InputPath(day int) string {
-	inputPath := fmt.Sprintf("../../input/day%d.txt", day)
-	if len(os.Args) > 1 {
-		inputPath = os.Args[1]
-	}
-	return inputPath
-}
-
-func ReadFileLines(path string, callback func(line string)) error {
-	f, err := os.Open(path)
-	if err != nil {
-		return err
-	}
-	defer f.Close()
-
-	sc := bufio.NewScanner(f)
-
-	for sc.Scan() {
-		line := sc.Text()
-		callback(line)
-	}
-
-	return sc.Err()
 }
