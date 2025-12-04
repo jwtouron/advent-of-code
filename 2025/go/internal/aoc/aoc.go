@@ -3,6 +3,7 @@ package aoc
 import (
 	"bufio"
 	"fmt"
+	"io"
 	"os"
 )
 
@@ -38,19 +39,25 @@ func InputPath(day int) string {
 	panic("Could not determine input path")
 }
 
-func ReadFileLines(path string, callback func(line string)) error {
+func ReadLines(r io.Reader, callback func(lineNum int, line string)) error {
+	sc := bufio.NewScanner(r)
+	lineNum := 0
+	for sc.Scan() {
+		callback(lineNum, sc.Text())
+		lineNum++
+	}
+	return sc.Err()
+}
+
+func ReadStdinLines(callback func(lineNum int, line string)) error {
+	return ReadLines(os.Stdin, callback)
+}
+
+func ReadFileLines(path string, callback func(lineNum int, line string)) error {
 	f, err := os.Open(path)
 	if err != nil {
 		return err
 	}
 	defer f.Close()
-
-	sc := bufio.NewScanner(f)
-
-	for sc.Scan() {
-		line := sc.Text()
-		callback(line)
-	}
-
-	return sc.Err()
+	return ReadLines(f, callback)
 }

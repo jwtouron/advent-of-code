@@ -10,7 +10,7 @@ import (
 func main() {
 	var ranges [][2]int
 
-	aoc.Must0(aoc.ReadFileLines(aoc.InputPath(2), func(l string) {
+	aoc.Must0(aoc.ReadStdinLines(func(_ int, l string) {
 		ranges = parseInput(l)
 	}))
 

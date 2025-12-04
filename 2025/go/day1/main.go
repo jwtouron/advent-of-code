@@ -65,7 +65,8 @@ func part2(rotations []rotation) {
 
 func main() {
 	rotations := make([]rotation, 0, 1000)
-	aoc.Must0(aoc.ReadFileLines(aoc.InputPath(1), func(line string) {
+
+	aoc.Must0(aoc.ReadStdinLines(func(_ int, line string) {
 		rotations = append(rotations, parseRotation(line))
 	}))
 

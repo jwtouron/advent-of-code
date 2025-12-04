@@ -12,7 +12,7 @@ var stringBuilder = strings.Builder{}
 func main() {
 	banks := [][]int{}
 
-	aoc.Must0(aoc.ReadFileLines(aoc.InputPath(3), func(line string) {
+	aoc.Must0(aoc.ReadStdinLines(func(_ int, line string) {
 		bank := []int{}
 		for _, r := range line {
 			n := aoc.Must1(strconv.Atoi(string(r)))
