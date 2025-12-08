@@ -1,0 +1,191 @@
+package main
+
+import (
+	"bufio"
+	"fmt"
+	"log"
+	"os"
+	"sort"
+	"strconv"
+	"strings"
+)
+
+type Point struct {
+	x, y, z int
+}
+
+type Edge struct {
+	i, j   int
+	dist2  int64
+}
+
+// ----- DSU / Union-Find -----
+
+type DSU struct {
+	parent []int
+	size   []int
+	count  int // number of components
+}
+
+func NewDSU(n int) *DSU {
+	p := make([]int, n)
+	sz := make([]int, n)
+	for i := 0; i < n; i++ {
+		p[i] = i
+		sz[i] = 1
+	}
+	return &DSU{
+		parent: p,
+		size:   sz,
+		count:  n,
+	}
+}
+
+func (d *DSU) Find(x int) int {
+	if d.parent[x] != x {
+		d.parent[x] = d.Find(d.parent[x])
+	}
+	return d.parent[x]
+}
+
+func (d *DSU) Union(a, b int) bool {
+	ra := d.Find(a)
+	rb := d.Find(b)
+	if ra == rb {
+		return false
+	}
+	if d.size[ra] < d.size[rb] {
+		ra, rb = rb, ra
+	}
+	d.parent[rb] = ra
+	d.size[ra] += d.size[rb]
+	d.count--
+	return true
+}
+
+func main() {
+	points := readPoints(os.Stdin)
+	n := len(points)
+
+	edges := make([]Edge, 0, n*(n-1)/2)
+
+	for i := 0; i < n; i++ {
+		for j := i + 1; j < n; j++ {
+			dx := int64(points[i].x - points[j].x)
+			dy := int64(points[i].y - points[j].y)
+			dz := int64(points[i].z - points[j].z)
+			dist2 := dx*dx + dy*dy + dz*dz
+			edges = append(edges, Edge{
+				i:     i,
+				j:     j,
+				dist2: dist2,
+			})
+		}
+	}
+
+	sort.Slice(edges, func(a, b int) bool {
+		if edges[a].dist2 != edges[b].dist2 {
+			return edges[a].dist2 < edges[b].dist2
+		}
+		if edges[a].i != edges[b].i {
+			return edges[a].i < edges[b].i
+		}
+		return edges[a].j < edges[b].j
+	})
+
+	part1 := solvePart1(points, edges, 1000)
+	part2 := solvePart2(points, edges)
+
+	fmt.Println("Part 1:", part1)
+	fmt.Println("Part 2:", part2)
+}
+
+func readPoints(r *os.File) []Point {
+	scanner := bufio.NewScanner(r)
+	points := []Point{}
+	for scanner.Scan() {
+		line := strings.TrimSpace(scanner.Text())
+		if line == "" {
+			continue
+		}
+		parts := strings.Split(line, ",")
+		if len(parts) != 3 {
+			log.Fatalf("invalid line: %q", line)
+		}
+		x := mustAtoi(parts[0])
+		y := mustAtoi(parts[1])
+		z := mustAtoi(parts[2])
+		points = append(points, Point{x, y, z})
+	}
+	if err := scanner.Err(); err != nil {
+		log.Fatal(err)
+	}
+	return points
+}
+
+func mustAtoi(s string) int {
+	v, err := strconv.Atoi(strings.TrimSpace(s))
+	if err != nil {
+		log.Fatal(err)
+	}
+	return v
+}
+
+// ----- Part 1 -----
+
+func solvePart1(points []Point, edges []Edge, K int) int64 {
+	n := len(points)
+	if K > len(edges) {
+		K = len(edges)
+	}
+
+	dsu := NewDSU(n)
+
+	// Process first K edges
+	for idx := 0; idx < K; idx++ {
+		e := edges[idx]
+		dsu.Union(e.i, e.j) // union only if different; we don't care if it does nothing
+	}
+
+	// Collect component sizes
+	rootSize := make(map[int]int)
+	for i := 0; i < n; i++ {
+		r := dsu.Find(i)
+		rootSize[r]++
+	}
+
+	sizes := make([]int, 0, len(rootSize))
+	for _, sz := range rootSize {
+		sizes = append(sizes, sz)
+	}
+
+	sort.Slice(sizes, func(i, j int) bool { return sizes[i] > sizes[j] })
+
+	if len(sizes) < 3 {
+		log.Fatalf("not enough circuits: got %d", len(sizes))
+	}
+
+	return int64(sizes[0]) * int64(sizes[1]) * int64(sizes[2])
+}
+
+// ----- Part 2 -----
+
+func solvePart2(points []Point, edges []Edge) int64 {
+	n := len(points)
+	dsu := NewDSU(n)
+
+	for _, e := range edges {
+		if dsu.Union(e.i, e.j) {
+			if dsu.count == 1 {
+				// This edge is the one that makes everything connected
+				x1 := int64(points[e.i].x)
+				x2 := int64(points[e.j].x)
+				return x1 * x2
+			}
+		}
+	}
+
+	log.Fatal("graph never became fully connected")
+	return 0
+}
+
