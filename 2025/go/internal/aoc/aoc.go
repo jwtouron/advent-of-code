@@ -4,7 +4,9 @@ import (
 	"bufio"
 	"fmt"
 	"io"
+	"log"
 	"os"
+	"runtime/pprof"
 )
 
 func PrintAnswer[T comparable](label string, expected T, actual T) {
@@ -60,4 +62,29 @@ func ReadFileLines(path string, callback func(lineNum int, line string)) error {
 	}
 	defer f.Close()
 	return ReadLines(f, callback)
+}
+
+
+var profFile *os.File
+
+func StartProfiling() {
+	var err error
+	profFile, err = os.Create("cpu.prof")
+	if err != nil {
+		log.Fatal(err)
+	}
+
+	if err := pprof.StartCPUProfile(profFile); err != nil {
+		log.Fatal(err)
+	}
+}
+
+func StopProfiling() {
+	pprof.StopCPUProfile()
+	// if profFile != nil {
+	// 	log.Println("closing file")
+	// 	profFile.Close()
+	// 	profFile = nil
+	// }
+	log.Println("Profiling complete. View profile with: go tool pprof -top cpu.prof")
 }
