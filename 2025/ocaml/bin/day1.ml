@@ -1,3 +1,5 @@
+module Aoc = Advent_of_code_2025.Aoc
+
 let string_tail s i = String.sub s i (String.length s - i)
 
 module Rotation = struct
@@ -25,9 +27,6 @@ module Rotation = struct
 
   let amt = function R x -> x | L x -> x
 end
-
-let fold_stdin_lines (f : 'acc -> string -> 'acc) (init : 'acc) : 'acc =
-  In_channel.fold_lines f init In_channel.stdin
 
 let print_answer ?(eq = (=)) ~pp (label : string) (expected : 'a) (actual : 'a) : unit =
   Format.printf "%s: Expected: %a, Actual: %a, Correct %b\n"
@@ -65,6 +64,10 @@ let part2 rotations =
     print_answer ~pp:Format.pp_print_int "Part 2" 6858 answer
 
 let () =
-  let rotations = fold_stdin_lines (fun acc s -> Rotation.parse s :: acc) [] |> List.rev in
+  let rotations =
+    Aoc.stdin_lines ()
+    |> List.of_seq
+    |> List.map Rotation.parse
+  in
   part1 rotations;
   part2 rotations;
