@@ -1,5 +1,3 @@
-module Aoc = Advent_of_code_2025.Aoc
-
 let string_tail s i = String.sub s i (String.length s - i)
 
 module Rotation = struct

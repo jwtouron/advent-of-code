@@ -1,4 +1,4 @@
-module Aoc = Advent_of_code_2025.Aoc
+open Day2_core
 
 module Interval : sig
 
@@ -71,70 +71,6 @@ end = struct
 
 end
 
-let seq_max : int Seq.t -> int = fun s ->
-  Seq.fold_left Int.max (Seq.uncons s |> Option.get |> function | (a, _) -> a) (Seq.drop 1 s)
-
-let parse_input : string -> Interval.t list = fun s ->
-  let module S = String in
-  S.split_on_char ',' s
-  |> List.map Interval.parse
-
-(* Assumes sorted by first value *)
-let rec merge_intervals = function
-  | [] -> []
-  | x :: [] -> [x]
-  | (a1, b1) :: (a2, b2) :: rest when a2 <= b1 ->
-      merge_intervals @@ (a1, max b1 b2) :: rest
-  | x :: y :: rest -> x :: merge_intervals (y :: rest)
-
-let chunk_string (i : int) (s : string) : string Seq.t =
-  let f = function
-    | "" -> None
-    | s' when String.length s' <= i -> Some (s', "")
-    | s' -> Some (String.sub s' 0 i, String.sub s' i (String.length s' - i))
-  in
-  Seq.unfold f s
-
-let rec fold_right f seq ~init =
-  match seq () with
-  | Seq.Nil -> init
-  | Seq.Cons (x, seq') -> f x (fold_right f seq' ~init:init)
-
-
-let group : 'a Seq.t -> 'a Seq.t Seq.t = fun s ->
-  let f (x : 'a) (ss : 'a Seq.t Seq.t) =
-    match ss () with
-    | Seq.Nil -> Seq.return (Seq.return x)
-    | Seq.Cons (s, ss') ->
-        (match s () with
-        | Seq.Nil -> assert false
-        | Seq.Cons (x', _) ->
-            if x = x'
-            then Seq.cons (Seq.cons x s) ss'
-            else Seq.cons (Seq.return x) ss)
-  in
-
-  match s () with
-  | Seq.Nil -> Seq.empty
-  | Seq.Cons _ -> fold_right f s ~init:Seq.empty
-
-let list_max: int list -> int = function
-  | [] -> failwith "empty list"
-  | i :: rest -> List.fold_left (fun acc m -> max acc m) i rest
-
-let repeat_count n =
-  let repeat_count': string Seq.t -> int = fun s ->
-    group s |> Seq.fold_left (fun a x -> max a (Seq.length x)) 0
-  in
-
-  let s = Int.to_string n in
-  Seq.ints 1
-  |> Seq.take_while ((<=) (String.length s / 2))
-  |> Seq.map (fun i ->
-      chunk_string i s
-      |> repeat_count')
-  |> seq_max
-
 let () =
   let input =
     Aoc.stdin_lines ()
@@ -147,22 +83,23 @@ let () =
     |> Interval.merge
   in
 
+  Printf.printf "%d%!\n" (repeat_count 11);
+
   let x =
     input
     |> Seq.map (fun i ->
                 Seq.ints (Interval.lo i)
                 |> Seq.take_while ((<=) (Interval.hi i))
-                |> Seq.map repeat_count |> seq_max)
+                |>  Seq.map repeat_count |> Seq_utils.max |> Option.get)
     |> Seq.filter ((=) 2)
     |> Seq.length
   in
-
-  print_endline @@ string_of_int x;
 
   let input' = "123456789" |> chunk_string 2 |> List.of_seq in
   Printf.printf "[%s]\n" (String.concat "; " input');
 
 
+  let group = Seq_utils.group in
   let test = [1; 1; 1; 2; 2; 3; 4; 5; 5] |> List.to_seq in
   print_endline @@ [%show: int list list] (group test |> Seq.map List.of_seq |> List.of_seq);
 

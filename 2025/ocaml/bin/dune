@@ -1,10 +1,10 @@
 (executable
- (public_name advent-of-code-2025)
+ (public_name day1)
  (name day1)
  (libraries advent_of_code_2025))
 
 (executable
- (public_name advent-of-code-2025)
+ (public_name day2)
  (name day2)
  (preprocess (pps ppx_deriving.show))
  (libraries advent_of_code_2025))
