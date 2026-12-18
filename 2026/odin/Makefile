@@ -9,4 +9,4 @@ $(TARGETS): %: %.odin $(wildcard aoc/*.odin)
 
 .PHONY: clean
 clean:
-	rm $(TARGETS)
+	rm -f $(TARGETS)

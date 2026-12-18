@@ -1,0 +1,37 @@
+package main
+
+import "aoc"
+import "core:fmt"
+import "core:os"
+
+main :: proc() {
+	bfr: aoc.Buffered_File_Reader
+	if err := aoc.buffered_file_reader_init("../input/dayXX.txt", &bfr); err != nil {
+		fmt.eprintln(err)
+		os.exit(1)
+	}
+	defer aoc.buffered_file_reader_destroy(&bfr)
+
+	for line in aoc.read_line(&bfr) {
+		switch value in line {
+		case []byte:
+			
+		case os.Error:
+			fmt.eprintln(value)
+			os.exit(1)
+		}
+	}
+
+	part1()
+	part2()
+}
+
+part1 :: proc() {
+	answer := 1
+	aoc.print_solution(1, 0, answer)
+}
+
+part2 :: proc() {
+	answer := 1
+	aoc.print_solution(2, 0, answer)
+}
